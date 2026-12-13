@@ -1,7 +1,9 @@
 name: MMBC Battery Controller
-version: "1.1.4"
+# Must match a released image tag: Home Assistant pulls ghcr.io/vmangelschots/mmbc:<version>.
+version: "2.1.0"
 slug: mmbc
 description: Multiple Marstek Battery Controller for Home Assistant
+url: https://github.com/vmangelschots/MMBC
 startup: services
 boot: auto
 image: "ghcr.io/vmangelschots/mmbc"
@@ -10,7 +12,6 @@ arch:
   - armv7
   - aarch64
 host_network: true
-privileged: []
 options:
   P1_HOST: ""
   BATTERY_1_IP: ""
@@ -32,7 +33,7 @@ options:
   MQTT_USERNAME: ""
   MQTT_PASSWORD: ""
 
-  INTERVAL_SECONDS: 3
+  SELF_CONTROL_AVAILABLE: true
 
 schema:
   P1_HOST: str?
@@ -50,5 +51,10 @@ schema:
   MQTT_TOPIC_PREFIX: str?
   MQTT_HA_DISCOVERY: bool
   MQTT_USERNAME: str?
-  MQTT_PASSWORD: str?
-  INTERVAL_SECONDS: int
+  MQTT_PASSWORD: password?
+  SELF_CONTROL_AVAILABLE: bool
+  # Optional, left out of options so they stay unset (no limit / Evcc mode unavailable).
+  GRID_MAX_IMPORT_WATTS: int(1,)?
+  EVCC_HOST: str?
+  EVCC_BATTERY_NAME: str?
+  EVCC_POLL_SECONDS: int(5,)?
